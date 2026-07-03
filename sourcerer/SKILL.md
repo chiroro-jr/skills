@@ -68,7 +68,18 @@ If the user gives a package/library name but no URL:
 1. Search existing local clones first.
 2. If there is one obvious match, use it.
 3. If multiple repos could match, ask one brief clarifying question.
-4. If no local repo exists and there is no reliable repo URL, fall back to ctx7/find-docs.
+4. If no local repo exists, make one bounded repo-discovery attempt before falling back to docs.
+
+Missing repo discovery:
+
+1. Try package metadata first when practical, for example `npm view <pkg> repository.url homepage`.
+2. If metadata is unavailable or inconclusive, use librarian for one web/current lookup to find the canonical source repo.
+3. Accept only high-confidence matches:
+   - official package metadata,
+   - official docs/homepage linking to the repo,
+   - clearly owned GitHub/GitLab/Codeberg org and package repo.
+4. If found, clone into `~/.sourcerer/repos/<host>/<owner>/<repo>` and continue source-first.
+5. If not found after that one attempt, stop searching web and use ctx7/find-docs.
 
 Useful commands:
 
@@ -78,7 +89,46 @@ git -C ~/.sourcerer/repos/github.com/owner/repo remote get-url origin
 git -C ~/.sourcerer/repos/github.com/owner/repo fetch --tags --prune
 ```
 
-## Step 3: Search Source Locally
+## Step 3: Refresh Cached Repositories When Freshness Matters
+
+Do not update every cached repository for every lookup. Refresh only when:
+
+- the user asks for latest/current behavior,
+- the answer depends on recent changes,
+- the repo cache may be stale,
+- the user explicitly asks to update cached repos.
+
+Use the bundled updater from this skill directory:
+
+```bash
+scripts/update-repos.sh
+```
+
+Safe default behavior:
+
+- scans `~/.sourcerer/repos`, or `$SOURCERER_REPOS` if set,
+- skips dirty worktrees,
+- fetches all remotes, tags, and prunes deleted refs,
+- pulls with `--ff-only` only on clean branches with an upstream,
+- fetches only for detached HEADs or branches without upstream,
+- prints a summary of updated, fetched-only, skipped, and failed repos.
+
+Useful modes:
+
+```bash
+scripts/update-repos.sh --dry-run
+scripts/update-repos.sh --fetch-only
+scripts/update-repos.sh --root ~/.sourcerer/repos
+```
+
+For one repo, prefer targeted commands instead of the bulk updater:
+
+```bash
+git -C ~/.sourcerer/repos/github.com/owner/repo fetch --all --tags --prune
+git -C ~/.sourcerer/repos/github.com/owner/repo pull --ff-only
+```
+
+## Step 4: Search Source Locally
 
 Search in this order for usage questions:
 
@@ -107,7 +157,7 @@ git grep "symbolOrOption"
 
 Prefer reading specific files after 1-2 searches instead of endless grepping.
 
-## Step 4: Cite with Immutable Permalinks
+## Step 5: Cite with Immutable Permalinks
 
 Every important implementation claim should have a source citation.
 
@@ -138,7 +188,7 @@ Citation rules:
 - If source and docs conflict, prefer source and mention the conflict.
 - If evidence is incomplete, say what is uncertain and show the evidence found.
 
-## Step 5: History and Rationale Mode
+## Step 6: History and Rationale Mode
 
 For questions about why, when, regressions, or changes, use git history before speculating:
 
@@ -159,7 +209,7 @@ gh issue view <number> --repo owner/repo --comments
 
 When citing history, include both source permalinks and relevant PR/issue links when available.
 
-## Step 6: Version-Specific Research
+## Step 7: Version-Specific Research
 
 If the user mentions a version, tag, release, or date:
 
@@ -178,7 +228,7 @@ git -C ~/.sourcerer/repos/github.com/owner/repo rev-parse HEAD
 
 Return to the previous branch when done if needed.
 
-## Step 7: ctx7/find-docs Fallback
+## Step 8: ctx7/find-docs Fallback
 
 Use ctx7/find-docs only when source-first research cannot answer well:
 

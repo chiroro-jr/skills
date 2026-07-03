@@ -93,6 +93,7 @@ Helps research libraries, frameworks, packages, and GitHub repositories source-f
 Focus areas:
 - searching persistent local clones in `~/.sourcerer/repos`
 - cloning missing GitHub repos into the Sourcerer cache
+- safely refreshing cached repos with `scripts/update-repos.sh`
 - answering from source, docs, tests, and examples with immutable GitHub permalinks
 - using git history, blame, PRs, and issues for change/rationale questions
 - falling back to ctx7/find-docs only when no usable reference repo exists
