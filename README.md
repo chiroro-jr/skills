@@ -86,3 +86,19 @@ Installation:
 ```bash
 npx skills add https://github.com/chiroro-jr/skills --skill pencil-design
 ```
+
+### `sourcerer`
+Helps research libraries, frameworks, packages, and GitHub repositories source-first.
+
+Focus areas:
+- searching persistent local clones in `~/.sourcerer/repos`
+- cloning missing GitHub repos into the Sourcerer cache
+- answering from source, docs, tests, and examples with immutable GitHub permalinks
+- using git history, blame, PRs, and issues for change/rationale questions
+- falling back to ctx7/find-docs only when no usable reference repo exists
+
+Installation:
+
+```bash
+npx skills add https://github.com/chiroro-jr/skills --skill sourcerer
+```
