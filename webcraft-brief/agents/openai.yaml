@@ -1,0 +1,4 @@
+interface:
+  display_name: "Webcraft Brief"
+  short_description: "Define the audience, goals, and website scope"
+  default_prompt: "Use $webcraft-brief to create or revise the brief for this website."

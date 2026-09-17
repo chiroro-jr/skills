@@ -1,0 +1,4 @@
+interface:
+  display_name: "Webcraft Copy"
+  short_description: "Write evidence-backed website content"
+  default_prompt: "Use $webcraft-copy to draft or revise copy for the planned website sections."

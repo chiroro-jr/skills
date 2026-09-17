@@ -1,0 +1,4 @@
+interface:
+  display_name: "Webcraft Design"
+  short_description: "Complete responsive website visual design"
+  default_prompt: "Use $webcraft-design to apply the selected direction across the website."

@@ -1,0 +1,4 @@
+interface:
+  display_name: "Webcraft Wireframe"
+  short_description: "Build editable low-fidelity website pages"
+  default_prompt: "Use $webcraft-wireframe to create or revise editable wireframes in the chosen mode."
