@@ -1,4 +1,0 @@
-interface:
-  display_name: "Initialize Webcraft"
-  short_description: "Choose design mode, workspace, and tools"
-  default_prompt: "Use $webcraft-init to establish the mode, workspace, and tools for this website."

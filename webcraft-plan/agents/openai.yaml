@@ -1,4 +1,0 @@
-interface:
-  display_name: "Webcraft Plan"
-  short_description: "Map pages, navigation, and section purposes"
-  default_prompt: "Use $webcraft-plan to create or revise the sitemap and section plan."

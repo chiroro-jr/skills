@@ -1,4 +1,0 @@
-interface:
-  display_name: "Webcraft Direction"
-  short_description: "Explore and select a visual direction"
-  default_prompt: "Use $webcraft-direction to explore rendered visual directions for this website."

@@ -1,4 +1,0 @@
-interface:
-  display_name: "Webcraft Build"
-  short_description: "Implement and verify the working website"
-  default_prompt: "Use $webcraft-build to implement and verify the website from its design artifacts."
