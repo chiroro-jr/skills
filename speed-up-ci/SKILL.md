@@ -45,7 +45,7 @@ Each fix has a known way to backfire; check it.
 | Faster tools (tsgo, oxlint, uv) | the tool wasn't the slow part | whole-job time, a few runs each side |
 | Bigger or faster runners, last | no queue to remove | CPU use first; the bill after |
 | Flaky test: reproduce by running it many times, fix the cause; lint-ban retries, sleeps, per-test timeouts, and untracked skips | — | red-then-green count on the same commit |
-| Too many tests: run `/prune-tests` (usually a maintenance win; check its wall-time share first) | the cut loses real coverage | its step-4 break-the-code check |
+| Too many tests: suggest running `/prune-tests` (usually a maintenance win; check its wall-time share first) | the cut loses real coverage | its step-4 break-the-code check |
 
 ## 3. Guardrails for the loop
 

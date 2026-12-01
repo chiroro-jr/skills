@@ -1,0 +1,3 @@
+interface:
+  display_name: "Sourcerer"
+  short_description: "Answer library and repo questions from source"

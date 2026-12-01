@@ -1,0 +1,5 @@
+interface:
+  display_name: "Setup iOS on Linux"
+  short_description: "Install or upgrade Linux iOS build and simulator tools"
+policy:
+  allow_implicit_invocation: false

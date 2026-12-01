@@ -1,0 +1,3 @@
+interface:
+  display_name: "Code Quality"
+  short_description: "Rules for writing, debugging, testing, and reviewing code"

@@ -1,0 +1,5 @@
+interface:
+  display_name: "Prune Tests"
+  short_description: "Audit and delete tests that guard no behavior"
+policy:
+  allow_implicit_invocation: false

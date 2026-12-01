@@ -73,3 +73,25 @@ Audit a test suite and delete tests that guard no behavior (user-invoked; suppor
 ```bash
 npx skills add https://github.com/chiroro-jr/skills --skill prune-tests
 ```
+
+### [`ios-on-linux`](ios-on-linux/SKILL.md)
+
+Compile and test iOS apps locally on Linux using [`omarchy-apple-dev`](https://github.com/joshuaswarren/omarchy-apple-dev) and [`agent-sim`](https://github.com/Developing-Gamer/agent-sim) (`x86Sim`). Assumes both tools are installed; local development and testing only (release builds and App Store uploads stay on macOS).
+
+- Cross-compiles Swift/SwiftUI, Flutter, and React Native/Expo arm64 `.ipa` builds on Linux (`build.md`, `rn-expo.md`)
+- Boots, installs, drives, screenshots, and collects logs/crashes on the Linux iOS simulator (`simulator.md`)
+
+```bash
+npx skills add https://github.com/chiroro-jr/skills --skill ios-on-linux
+```
+
+### [`setup-ios-on-linux`](setup-ios-on-linux/SKILL.md)
+
+Install, repair, or upgrade the Linux iOS toolchain (`omarchy-apple-dev`) and simulator (`agent-sim` / `x86Sim`) using upstream installers and docs (user-invoked).
+
+- Delegates installation to upstream `install-toolchain.sh`, `flutter/setup.sh`, and `agent-sim setup` / `doctor`
+- Covers recurring workstation gotchas: Swift `--repair`, Flutter SDK bumps, RN/Expo `plutil` shim, Vulkan GPU ICD, and stopping simulators before upgrades
+
+```bash
+npx skills add https://github.com/chiroro-jr/skills --skill setup-ios-on-linux
+```

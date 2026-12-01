@@ -1,6 +1,6 @@
 ---
 name: sourcerer
-description: Answer library, framework, and repo questions from the source code, with permalinks. Use for how a dependency works or is used, where behavior lives, why something changed, or comparing open-source repos.
+description: Answer library, framework, and repo questions from source with SHA permalinks. Use for how a dependency works, where behavior lives, why it changed, or comparing repos.
 ---
 
 # Sourcerer

@@ -1,0 +1,5 @@
+interface:
+  display_name: "Speed Up CI"
+  short_description: "Measure CI minutes and cut the biggest cost first"
+policy:
+  allow_implicit_invocation: false
