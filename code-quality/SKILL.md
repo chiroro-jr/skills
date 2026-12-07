@@ -24,14 +24,13 @@ Write for the next person who changes this code without this conversation.
 
 ## JS/TS
 
-- Declare top-level functions and components with `function`; use arrows for callbacks and nested code.
-- Narrow types with type guards or schemas instead of `as`; mark literal lookup tables `as const`.
+- Use `function` for top-level functions and components; arrows for callbacks and nested code.
+- Narrow with type guards or schemas instead of `as`; mark literal tables `as const`.
 - Await or return every promise.
 - Name magic numbers as constants.
-- Return early, and name a complex condition as a boolean before branching on it.
-- Key list items by a stable ID, not the array index.
-- Remove debugging `console.log` calls before handing off.
-- In templates the linter doesn't parse (Astro, Vue, Svelte), check accessibility by hand: labelled inputs, alt text, heading order, and real buttons and links.
+- Return early; name complex conditions as booleans before branching.
+- Key list items by stable ID, not array index.
+- Templates the linter skips (Astro, Vue, Svelte): check accessibility by hand — labelled inputs, alt text, heading order, real buttons and links.
 
 ## Bugs
 
