@@ -22,6 +22,17 @@ Write for the next person who changes this code without this conversation.
 - Dependency upgrades: read the release notes, regenerate the lockfile with the package manager, and review its diff for transitive changes.
 - Justify caching, concurrency, and new dependencies with a concrete need. Check for N+1 queries and unbounded fetches.
 
+## JS/TS
+
+- Declare top-level functions and components with `function`; use arrows for callbacks and nested code.
+- Narrow types with type guards or schemas instead of `as`; mark literal lookup tables `as const`.
+- Await or return every promise.
+- Name magic numbers as constants.
+- Return early, and name a complex condition as a boolean before branching on it.
+- Key list items by a stable ID, not the array index.
+- Remove debugging `console.log` calls before handing off.
+- In templates the linter doesn't parse (Astro, Vue, Svelte), check accessibility by hand: labelled inputs, alt text, heading order, and real buttons and links.
+
 ## Bugs
 
 Reproduce, state a falsifiable cause, fix at the cause. When a fix fails, revise the explanation with the new evidence instead of stacking another patch.
